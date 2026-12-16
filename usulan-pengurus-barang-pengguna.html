@@ -47,11 +47,9 @@
                 <option value="">Pilih perangkat daerah</option>
               </select>
             </label>
-            <label class="field">Pejabat Penatausahaan Pengguna Barang
-              <input name="pejabat" maxlength="150" required>
-            </label>
-            <label class="field">NIP
-              <input name="nipPejabat" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah" required>
+            <label class="field full">Pejabat Penatausahaan Pengguna Barang
+              <input name="pejabat" maxlength="150" aria-describedby="petunjuk-pejabat" required>
+              <span class="hint" id="petunjuk-pejabat">diisi jabatan pejabat penatausahaan pengguna barang, bukan nama</span>
             </label>
             <label class="field">Pengurus Barang Pengguna
               <input name="nama" maxlength="150" required>
