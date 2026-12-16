@@ -12,10 +12,10 @@
   <link href="assets/css/portal-rekon.css" rel="stylesheet">
   <link href="assets/css/public-portal.css" rel="stylesheet">
   <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
-  <link href="assets/css/pengurus-barang.css?v=4" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css?v=5" rel="stylesheet">
   <script src="assets/js/api-client.js?v=20261216-1" defer></script>
   <script src="assets/js/pengurus-barang-opd.js?v=1" defer></script>
-  <script src="assets/js/pengurus-barang.js?v=4" defer></script>
+  <script src="assets/js/pengurus-barang.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,11 +44,14 @@
           <div class="form-grid">
             <div class="field full proposal-picker">
               <label for="pengguna-opd">Perangkat daerah</label>
-              <input type="search" data-search-opd placeholder="Cari perangkat daerah" aria-label="Cari perangkat daerah" aria-controls="pengguna-opd">
-              <select id="pengguna-opd" name="opd" required>
+              <div class="proposal-combobox">
+                <input id="pengguna-opd" type="text" role="combobox" data-search-opd autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="pengguna-opd-pilihan" placeholder="Pilih perangkat daerah" required>
+                <ul id="pengguna-opd-pilihan" class="proposal-suggestions" role="listbox" aria-label="Pilihan perangkat daerah" hidden></ul>
+              </div>
+              <select name="opd" hidden>
                 <option value="">Pilih perangkat daerah</option>
               </select>
-              <span class="hint" data-search-status role="status" hidden></span>
+              <span class="proposal-sr-only" data-search-status role="status"></span>
             </div>
             <label class="field full">Pejabat Penatausahaan Pengguna Barang
               <input name="pejabat" maxlength="150" placeholder="diisi jabatan pejabat penatausahaan pengguna barang, bukan nama" aria-description="diisi jabatan pejabat penatausahaan pengguna barang, bukan nama" required>

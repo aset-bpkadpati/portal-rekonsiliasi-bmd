@@ -8,41 +8,96 @@
   function searchableSelect(select) {
     const picker = select.closest('.proposal-picker');
     const search = picker.querySelector('[data-search-opd]');
+    const list = picker.querySelector('[role="listbox"]');
     const message = picker.querySelector('[data-search-status]');
-    const defaultPrompt = select.options[0].text;
-    let prompt = defaultPrompt;
+    const defaultPrompt = search.placeholder;
     let options = [];
+    let highlighted = -1;
 
-    function render() {
-      const selected = select.value;
-      const keyword = search.value.trim().toLowerCase();
-      const words = keyword.split(/\s+/);
-      const matches = keyword
-        ? options.filter(name => words.every(word => name.toLowerCase().includes(word)))
-        : options;
-      const placeholder = keyword && !matches.length ? 'Tidak ada hasil' : prompt;
-      select.replaceChildren(new Option(placeholder, ''), ...matches.map(name => new Option(name, name)));
-      select.value = matches.includes(selected) ? selected : '';
-      if (keyword && matches.length) select.size = Math.min(matches.length + 1, 6);
-      else select.removeAttribute('size');
-      message.hidden = !keyword;
-      message.textContent = matches.length ? `${matches.length} pilihan ditemukan.` : 'Tidak ada pilihan yang cocok.';
-      if (select.value !== selected) select.dispatchEvent(new Event('change', {bubbles:true}));
+    function setValue(value) {
+      const changed = select.value !== value;
+      select.value = value;
+      search.setCustomValidity(!value && search.value.trim() ? 'Pilih salah satu pilihan dari daftar.' : '');
+      if (changed) select.dispatchEvent(new Event('change', {bubbles:true}));
     }
 
-    search.addEventListener('input', render);
+    function close() {
+      list.hidden = true;
+      search.setAttribute('aria-expanded', 'false');
+      search.removeAttribute('aria-activedescendant');
+      message.textContent = '';
+    }
+
+    function render(keyword) {
+      const words = keyword.trim().toLowerCase().split(/\s+/);
+      const matches = options.filter(name => words.every(word => name.toLowerCase().includes(word)));
+      list.replaceChildren(...matches.map((name, index) => {
+        const item = document.createElement('li');
+        item.id = `${list.id}-${index}`;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', String(name === select.value));
+        item.textContent = name;
+        return item;
+      }));
+      highlighted = -1;
+      search.removeAttribute('aria-activedescendant');
+      list.hidden = !matches.length;
+      search.setAttribute('aria-expanded', String(!list.hidden));
+      message.classList.toggle('proposal-sr-only', Boolean(matches.length));
+      message.textContent = matches.length ? `${matches.length} pilihan ditemukan.` : 'Tidak ada pilihan yang cocok.';
+    }
+
+    function choose(item) {
+      search.value = item.textContent;
+      setValue(search.value);
+      close();
+    }
+
+    search.addEventListener('focus', () => {
+      render(select.value ? '' : search.value);
+      if (select.value) search.select();
+    });
+    search.addEventListener('click', () => {
+      if (list.hidden) render(select.value ? '' : search.value);
+    });
+    search.addEventListener('input', () => {
+      setValue('');
+      render(search.value);
+    });
+    search.addEventListener('blur', close);
+    list.addEventListener('mousedown', event => event.preventDefault());
+    list.addEventListener('click', event => {
+      const item = event.target.closest('[role="option"]');
+      if (item) choose(item);
+    });
     search.addEventListener('keydown', event => {
-      if (event.key !== 'Enter' && event.key !== 'ArrowDown') return;
-      event.preventDefault();
-      if (select.options.length > 1) select.focus();
+      if (event.key === 'Escape') {
+        close();
+      } else if (event.key === 'Enter' && !list.hidden) {
+        event.preventDefault();
+        choose(list.children[Math.max(0, highlighted)]);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (list.hidden) render(select.value ? '' : search.value);
+        const items = list.children;
+        if (!items.length) return;
+        items[highlighted]?.classList.remove('is-highlighted');
+        const next = event.key === 'ArrowDown' ? highlighted + 1 : highlighted - 1;
+        highlighted = next < 0 ? items.length - 1 : next % items.length;
+        const item = items[highlighted];
+        item.classList.add('is-highlighted');
+        search.setAttribute('aria-activedescendant', item.id);
+        item.scrollIntoView({block:'nearest'});
+      }
     });
     return (names, label = defaultPrompt) => {
       options = names;
-      prompt = label;
+      search.placeholder = label;
       search.value = '';
-      select.value = '';
+      search.setCustomValidity('');
+      select.replaceChildren(new Option('', ''), ...options.map(name => new Option(name, name)));
       search.disabled = select.disabled = !names.length;
-      render();
+      close();
     };
   }
 
@@ -74,7 +129,7 @@
     }
   }
 
-  const button = form.querySelector('button');
+  const button = form.querySelector('button[type="submit"]');
   const result = form.querySelector('.proposal-result');
   let pendingId;
   form.addEventListener('input', event => {

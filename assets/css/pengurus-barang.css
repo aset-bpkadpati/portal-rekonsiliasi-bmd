@@ -28,9 +28,47 @@
 .proposal-form { margin-top: 14px; }
 .proposal-form .field { font-size: .85rem; font-weight: 700; }
 .proposal-form input, .proposal-form select { min-width: 0; font-weight: 400; }
-.proposal-picker input[type="search"] { background: var(--paper); }
-.proposal-picker select[size] { padding: 6px; }
-.proposal-picker select[size] option { padding: 6px; }
+.proposal-combobox { position: relative; }
+.proposal-combobox input { padding-right: 33px; }
+.proposal-combobox::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.proposal-suggestions {
+  position: absolute;
+  z-index: 2;
+  inset: calc(100% + 4px) 0 auto;
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-weight: 400;
+}
+
+.proposal-suggestions li { padding: 9px 12px; border-radius: 5px; cursor: pointer; }
+.proposal-suggestions li:hover, .proposal-suggestions .is-highlighted,
+.proposal-suggestions [aria-selected="true"] { background: var(--paper); color: var(--navy); }
+.proposal-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .proposal-form .button { font: inherit; font-weight: 700; }
 .proposal-form .button:disabled { background: #64748b; cursor: default; }
 .proposal-form .proposal-result:not(:empty) { margin-top: 10px; }

@@ -12,10 +12,10 @@
   <link href="assets/css/portal-rekon.css" rel="stylesheet">
   <link href="assets/css/public-portal.css" rel="stylesheet">
   <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
-  <link href="assets/css/pengurus-barang.css?v=4" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css?v=5" rel="stylesheet">
   <script src="assets/js/api-client.js?v=20261216-1" defer></script>
   <script src="assets/js/pengurus-barang-opd.js?v=1" defer></script>
-  <script src="assets/js/pengurus-barang.js?v=4" defer></script>
+  <script src="assets/js/pengurus-barang.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,19 +44,25 @@
           <div class="form-grid">
             <div class="field full proposal-picker">
               <label for="pembantu-induk">Perangkat daerah induk</label>
-              <input type="search" data-search-opd placeholder="Cari perangkat daerah induk" aria-label="Cari perangkat daerah induk" aria-controls="pembantu-induk">
-              <select id="pembantu-induk" name="induk" required>
+              <div class="proposal-combobox">
+                <input id="pembantu-induk" type="text" role="combobox" data-search-opd autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="pembantu-induk-pilihan" placeholder="Pilih perangkat daerah induk" required>
+                <ul id="pembantu-induk-pilihan" class="proposal-suggestions" role="listbox" aria-label="Pilihan perangkat daerah induk" hidden></ul>
+              </div>
+              <select name="induk" hidden>
                 <option value="">Pilih perangkat daerah induk</option>
               </select>
-              <span class="hint" data-search-status role="status" hidden></span>
+              <span class="proposal-sr-only" data-search-status role="status"></span>
             </div>
             <div class="field full proposal-picker">
               <label for="pembantu-unit">Unit kerja</label>
-              <input type="search" data-search-opd placeholder="Cari unit kerja" aria-label="Cari unit kerja" aria-controls="pembantu-unit" disabled>
-              <select id="pembantu-unit" name="opd" required disabled>
+              <div class="proposal-combobox">
+                <input id="pembantu-unit" type="text" role="combobox" data-search-opd autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="pembantu-unit-pilihan" placeholder="Pilih perangkat daerah induk dahulu" required disabled>
+                <ul id="pembantu-unit-pilihan" class="proposal-suggestions" role="listbox" aria-label="Pilihan unit kerja" hidden></ul>
+              </div>
+              <select name="opd" hidden disabled>
                 <option value="">Pilih perangkat daerah induk dahulu</option>
               </select>
-              <span class="hint" data-search-status role="status" hidden></span>
+              <span class="proposal-sr-only" data-search-status role="status"></span>
             </div>
           </div>
           <fieldset class="form-grid proposal-fields" data-format="umum">
