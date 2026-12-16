@@ -12,10 +12,10 @@
   <link href="assets/css/portal-rekon.css" rel="stylesheet">
   <link href="assets/css/public-portal.css" rel="stylesheet">
   <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
-  <link href="assets/css/pengurus-barang.css?v=3" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css?v=4" rel="stylesheet">
   <script src="assets/js/api-client.js?v=20261216-1" defer></script>
   <script src="assets/js/pengurus-barang-opd.js?v=1" defer></script>
-  <script src="assets/js/pengurus-barang.js?v=3" defer></script>
+  <script src="assets/js/pengurus-barang.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,14 +42,16 @@
         <p id="usulan-status" role="status">Memeriksa layanan pengiriman usulan.</p>
         <form class="proposal-form" method="post" data-proposal="pengguna" aria-describedby="usulan-status" autocomplete="off">
           <div class="form-grid">
-            <label class="field full">Perangkat daerah
-              <select name="opd" required>
+            <div class="field full proposal-picker">
+              <label for="pengguna-opd">Perangkat daerah</label>
+              <input type="search" data-search-opd placeholder="Cari perangkat daerah" aria-label="Cari perangkat daerah" aria-controls="pengguna-opd">
+              <select id="pengguna-opd" name="opd" required>
                 <option value="">Pilih perangkat daerah</option>
               </select>
-            </label>
+              <span class="hint" data-search-status role="status" hidden></span>
+            </div>
             <label class="field full">Pejabat Penatausahaan Pengguna Barang
-              <input name="pejabat" maxlength="150" aria-describedby="petunjuk-pejabat" required>
-              <span class="hint" id="petunjuk-pejabat">diisi jabatan pejabat penatausahaan pengguna barang, bukan nama</span>
+              <input name="pejabat" maxlength="150" placeholder="diisi jabatan pejabat penatausahaan pengguna barang, bukan nama" aria-description="diisi jabatan pejabat penatausahaan pengguna barang, bukan nama" required>
             </label>
             <label class="field">Pengurus Barang Pengguna
               <input name="nama" maxlength="150" required>
@@ -57,7 +59,7 @@
             <label class="field">NIP
               <input name="nip" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah" required>
             </label>
-            <label class="field">No. HP
+            <label class="field">No. WhatsApp Pengurus Barang Pengguna
               <input name="hp" type="tel" inputmode="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah">
             </label>
           </div>

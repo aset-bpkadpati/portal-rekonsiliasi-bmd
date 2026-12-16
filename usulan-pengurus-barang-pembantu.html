@@ -12,10 +12,10 @@
   <link href="assets/css/portal-rekon.css" rel="stylesheet">
   <link href="assets/css/public-portal.css" rel="stylesheet">
   <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
-  <link href="assets/css/pengurus-barang.css?v=3" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css?v=4" rel="stylesheet">
   <script src="assets/js/api-client.js?v=20261216-1" defer></script>
   <script src="assets/js/pengurus-barang-opd.js?v=1" defer></script>
-  <script src="assets/js/pengurus-barang.js?v=3" defer></script>
+  <script src="assets/js/pengurus-barang.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -42,16 +42,22 @@
         <p id="usulan-status" role="status">Memeriksa layanan pengiriman usulan.</p>
         <form class="proposal-form" method="post" data-proposal="pembantu" aria-describedby="usulan-status" autocomplete="off">
           <div class="form-grid">
-            <label class="field full">Perangkat daerah induk
-              <select name="induk" required>
+            <div class="field full proposal-picker">
+              <label for="pembantu-induk">Perangkat daerah induk</label>
+              <input type="search" data-search-opd placeholder="Cari perangkat daerah induk" aria-label="Cari perangkat daerah induk" aria-controls="pembantu-induk">
+              <select id="pembantu-induk" name="induk" required>
                 <option value="">Pilih perangkat daerah induk</option>
               </select>
-            </label>
-            <label class="field full">Unit kerja
-              <select name="opd" required disabled>
+              <span class="hint" data-search-status role="status" hidden></span>
+            </div>
+            <div class="field full proposal-picker">
+              <label for="pembantu-unit">Unit kerja</label>
+              <input type="search" data-search-opd placeholder="Cari unit kerja" aria-label="Cari unit kerja" aria-controls="pembantu-unit" disabled>
+              <select id="pembantu-unit" name="opd" required disabled>
                 <option value="">Pilih perangkat daerah induk dahulu</option>
               </select>
-            </label>
+              <span class="hint" data-search-status role="status" hidden></span>
+            </div>
           </div>
           <fieldset class="form-grid proposal-fields" data-format="umum">
             <legend>Pengurus Barang Pembantu</legend>
@@ -61,7 +67,7 @@
             <label class="field">NIP
               <input name="nip" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah">
             </label>
-            <label class="field">No. HP
+            <label class="field">No. WhatsApp Pengurus Barang Pembantu
               <input name="hp" type="tel" inputmode="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah">
             </label>
           </fieldset>
@@ -70,19 +76,19 @@
               <legend>Aset Tetap</legend>
               <label class="field">Pengurus Barang Pembantu Aset Tetap <input name="namaAset" maxlength="150"></label>
               <label class="field">NIP <input name="nipAset" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
-              <label class="field">No. HP <input name="hpAset" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
+              <label class="field">No. WhatsApp Pengurus Barang Pembantu <input name="hpAset" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
             </fieldset>
             <fieldset class="form-grid proposal-fields" disabled>
               <legend>Persediaan Medis</legend>
               <label class="field">Pengurus Barang Pembantu Persediaan Medis <input name="namaMedis" maxlength="150"></label>
               <label class="field">NIP <input name="nipMedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
-              <label class="field">No. HP <input name="hpMedis" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
+              <label class="field">No. WhatsApp Pengurus Barang Pembantu <input name="hpMedis" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
             </fieldset>
             <fieldset class="form-grid proposal-fields" disabled>
               <legend>Persediaan Nonmedis</legend>
               <label class="field">Pengurus Barang Pembantu Persediaan Nonmedis <input name="namaNonmedis" maxlength="150"></label>
               <label class="field">NIP <input name="nipNonmedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
-              <label class="field">No. HP <input name="hpNonmedis" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
+              <label class="field">No. WhatsApp Pengurus Barang Pembantu <input name="hpNonmedis" type="tel" maxlength="24" pattern="[+]?(?:[0-9] *){8,15}" title="8 sampai 15 digit, boleh memakai + di awal dan spasi pemisah"></label>
             </fieldset>
           </div>
           <button class="button" type="submit" disabled>Kirim usulan Pembantu</button>

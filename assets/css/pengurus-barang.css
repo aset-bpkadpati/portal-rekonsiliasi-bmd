@@ -28,6 +28,9 @@
 .proposal-form { margin-top: 14px; }
 .proposal-form .field { font-size: .85rem; font-weight: 700; }
 .proposal-form input, .proposal-form select { min-width: 0; font-weight: 400; }
+.proposal-picker input[type="search"] { background: var(--paper); }
+.proposal-picker select[size] { padding: 6px; }
+.proposal-picker select[size] option { padding: 6px; }
 .proposal-form .button { font: inherit; font-weight: 700; }
 .proposal-form .button:disabled { background: #64748b; cursor: default; }
 .proposal-form .proposal-result:not(:empty) { margin-top: 10px; }
