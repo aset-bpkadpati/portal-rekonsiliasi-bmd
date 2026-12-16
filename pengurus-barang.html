@@ -47,13 +47,16 @@
                   <option value="">Pilih perangkat daerah</option>
                 </select>
               </label>
-              <label class="field full">Nama Pejabat Penatausahaan Pengguna Barang
+              <label class="field">Pejabat Penatausahaan Pengguna Barang
                 <input name="pejabat" maxlength="150" required>
               </label>
-              <label class="field">Nama Pengurus Barang Pengguna
+              <label class="field">NIP Pejabat Penatausahaan Pengguna Barang
+                <input name="nipPejabat" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah" required>
+              </label>
+              <label class="field">Pengurus Barang Pengguna
                 <input name="nama" maxlength="150" required>
               </label>
-              <label class="field">NIP
+              <label class="field">NIP Pengurus Barang Pengguna
                 <input name="nip" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah" required>
               </label>
             </div>
@@ -78,7 +81,7 @@
             </div>
             <fieldset class="form-grid proposal-fields" data-format="umum">
               <legend>Pengurus Barang Pembantu</legend>
-              <label class="field">Nama
+              <label class="field">Pengurus Barang Pembantu
                 <input name="nama" maxlength="150" required>
               </label>
               <label class="field">NIP (jika ada)
@@ -88,17 +91,17 @@
             <div data-format="dinkes" hidden>
               <fieldset class="form-grid proposal-fields" disabled>
                 <legend>Aset Tetap</legend>
-                <label class="field">Nama <input name="namaAset" maxlength="150"></label>
+                <label class="field">Pengurus Barang Pembantu Aset Tetap <input name="namaAset" maxlength="150"></label>
                 <label class="field">NIP (jika ada) <input name="nipAset" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
               </fieldset>
               <fieldset class="form-grid proposal-fields" disabled>
                 <legend>Persediaan Medis</legend>
-                <label class="field">Nama <input name="namaMedis" maxlength="150"></label>
+                <label class="field">Pengurus Barang Pembantu Persediaan Medis <input name="namaMedis" maxlength="150"></label>
                 <label class="field">NIP (jika ada) <input name="nipMedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
               </fieldset>
               <fieldset class="form-grid proposal-fields" disabled>
                 <legend>Persediaan Nonmedis</legend>
-                <label class="field">Nama <input name="namaNonmedis" maxlength="150"></label>
+                <label class="field">Pengurus Barang Pembantu Persediaan Nonmedis <input name="namaNonmedis" maxlength="150"></label>
                 <label class="field">NIP (jika ada) <input name="nipNonmedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
               </fieldset>
             </div>
