@@ -12,9 +12,10 @@
   <link href="assets/css/portal-rekon.css" rel="stylesheet">
   <link href="assets/css/public-portal.css" rel="stylesheet">
   <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
-  <link href="assets/css/pengurus-barang.css" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css?v=2" rel="stylesheet">
   <script src="assets/js/api-client.js?v=20261216-1" defer></script>
-  <script src="assets/js/pengurus-barang.js" defer></script>
+  <script src="assets/js/pengurus-barang-opd.js?v=1" defer></script>
+  <script src="assets/js/pengurus-barang.js?v=2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -31,27 +32,20 @@
   <main>
     <section class="page-head">
       <div class="container">
-        <h1>Pengurus Barang</h1>
-        <p>Akses SK dan ajukan usulan Pengurus Barang Tahun Anggaran 2027.</p>
+        <h1>Usulan Pengurus Barang 2027</h1>
       </div>
     </section>
     <div class="content container pengurus-layout">
-      <article class="public-info-card" aria-labelledby="sk-title">
-        <span class="icon"><i class="bx bx-file" aria-hidden="true"></i></span>
-        <h2 id="sk-title">SK Pengurus Barang</h2>
-        <p>Surat Keputusan Pengurus Barang Tahun 2026.</p>
-        <a href="https://drive.google.com/file/d/1I8Wmz2JmduRdvYm7lSCS_yh6SltJMgIZ/view" target="_blank" rel="noopener noreferrer">Lihat SK Pengurus Barang 2026 <i class="bx bx-link-external" aria-hidden="true"></i></a>
-      </article>
-      <article class="public-info-card" aria-labelledby="usulan-title">
-        <span class="icon"><i class="bx bx-edit" aria-hidden="true"></i></span>
-        <h2 id="usulan-title">Usulan Pengurus Barang 2027</h2>
+      <div class="public-info-card">
         <p id="usulan-status" role="status">Memeriksa layanan pengiriman usulan.</p>
         <details class="pengurus-option">
           <summary>Usulan Pengurus Barang Pengguna</summary>
           <form method="post" data-proposal="pengguna" aria-describedby="usulan-status" autocomplete="off">
             <div class="form-grid">
               <label class="field full">Perangkat daerah
-                <input name="opd" maxlength="150" required>
+                <select name="opd" required>
+                  <option value="">Pilih perangkat daerah</option>
+                </select>
               </label>
               <label class="field full">Nama Pejabat Penatausahaan Pengguna Barang
                 <input name="pejabat" maxlength="150" required>
@@ -71,14 +65,15 @@
           <summary>Usulan Pengurus Barang Pembantu</summary>
           <form method="post" data-proposal="pembantu" aria-describedby="usulan-status" autocomplete="off">
             <div class="form-grid">
-              <label class="field">Format usulan
-                <select name="format">
-                  <option value="umum">Umum</option>
-                  <option value="dinkes">Dinas Kesehatan</option>
+              <label class="field full">Perangkat daerah induk
+                <select name="induk" required>
+                  <option value="">Pilih perangkat daerah induk</option>
                 </select>
               </label>
-              <label class="field">Perangkat daerah atau unit
-                <input name="opd" maxlength="150" required>
+              <label class="field full">Unit kerja
+                <select name="opd" required disabled>
+                  <option value="">Pilih perangkat daerah induk dahulu</option>
+                </select>
               </label>
             </div>
             <fieldset class="form-grid proposal-fields" data-format="umum">
@@ -112,7 +107,7 @@
           </form>
         </details>
         <noscript><p>Aktifkan JavaScript untuk mengirim usulan.</p></noscript>
-      </article>
+      </div>
     </div>
   </main>
   <footer class="site-footer">

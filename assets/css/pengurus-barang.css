@@ -1,16 +1,9 @@
 .pengurus-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 20px;
-  align-items: start;
+  max-width: 900px;
   padding-inline: 24px;
 }
 
-.pengurus-layout h2 {
-  margin: 16px 0 6px;
-  font-size: 1.25rem;
-}
-
+.pengurus-layout .public-info-card { min-height: 0; }
 .pengurus-layout [hidden] { display: none; }
 
 .pengurus-option {
@@ -46,6 +39,6 @@
 .proposal-fields legend { font-size: .85rem; font-weight: 700; }
 
 @media (max-width: 760px) {
-  .pengurus-layout { grid-template-columns: 1fr; padding-inline: 16px; }
-  .pengurus-layout .public-info-card { min-height: 0; padding: 18px; }
+  .pengurus-layout { padding-inline: 16px; }
+  .pengurus-layout .public-info-card { padding: 18px; }
 }

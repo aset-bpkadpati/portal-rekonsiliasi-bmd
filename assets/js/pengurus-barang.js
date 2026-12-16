@@ -2,9 +2,21 @@
   const forms = [...document.querySelectorAll('[data-proposal]')];
   const pembantu = document.querySelector('[data-proposal="pembantu"]');
   const status = document.querySelector('#usulan-status');
+  const {pengguna, unitPerInduk, dinasKesehatan} = window.PengurusBarangOpd;
+  const {induk, opd:unit} = pembantu.elements;
 
-  function updateFormat() {
-    const dinkes = pembantu.elements.format.value === 'dinkes';
+  function appendOptions(select, options) {
+    select.append(...options.map(name => new Option(name, name)));
+  }
+
+  function updateUnitOptions() {
+    const units = unitPerInduk[induk.value] || [];
+    const prompt = units.length ? 'Pilih unit kerja' : 'Pilih perangkat daerah induk dahulu';
+    unit.replaceChildren(new Option(prompt, ''));
+    appendOptions(unit, units);
+    unit.disabled = !units.length;
+
+    const dinkes = induk.value === dinasKesehatan;
     const umumFields = pembantu.querySelector('[data-format="umum"]');
     const dinkesFields = pembantu.querySelector('[data-format="dinkes"]');
     umumFields.hidden = umumFields.disabled = dinkes;
@@ -33,6 +45,7 @@
       event.preventDefault();
       if (button.disabled) return;
       const data = Object.fromEntries(new FormData(form));
+      if (form === pembantu) data.format = data.induk === dinasKesehatan ? 'dinkes' : 'umum';
       pendingId ||= window.crypto.randomUUID();
       const fields = [...form.querySelectorAll('input, select')].filter(field => !field.matches(':disabled'));
       fields.forEach(field => { field.disabled = true; });
@@ -45,6 +58,7 @@
           ...data, jenis:form.dataset.proposal, id:pendingId
         });
         form.reset();
+        if (form === pembantu) updateUnitOptions();
         pendingId = undefined;
         result.dataset.success = '';
         result.textContent = `Usulan diterima. Nomor tanda terima: ${response.receipt}.`;
@@ -55,12 +69,14 @@
           : error.message;
       } finally {
         fields.forEach(field => { field.disabled = false; });
+        if (form === pembantu) unit.disabled = !induk.value;
         button.disabled = false;
-        updateFormat();
       }
     });
   });
-  pembantu.elements.format.addEventListener('change', updateFormat);
-  updateFormat();
+  appendOptions(document.querySelector('[data-proposal="pengguna"]').elements.opd, pengguna);
+  appendOptions(induk, Object.keys(unitPerInduk));
+  induk.addEventListener('change', updateUnitOptions);
+  updateUnitOptions();
   loadSettings();
 })();
