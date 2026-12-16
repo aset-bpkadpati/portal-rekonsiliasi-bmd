@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pengurus Barang | Portal Rekonsiliasi BMD</title>
+  <link rel="icon" href="assets/img/logo_pati.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <link href="assets/css/portal-rekon.css" rel="stylesheet">
+  <link href="assets/css/public-portal.css" rel="stylesheet">
+  <link href="assets/css/responsive.css?v=20261216-1" rel="stylesheet">
+  <link href="assets/css/pengurus-barang.css" rel="stylesheet">
+  <script src="assets/js/api-client.js?v=20261216-1" defer></script>
+  <script src="assets/js/pengurus-barang.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Menu utama">
+      <a class="brand" href="index.html"><img src="assets/img/logo_pati.png" alt="Logo Kabupaten Pati"><span><small>BPKAD Kabupaten Pati</small>Portal Rekonsiliasi BMD</span></a>
+      <div class="nav-links">
+        <a href="index.html">Beranda</a>
+        <a href="informasi.html">Informasi</a>
+        <a class="active" aria-current="page" href="pengurus-barang.html">Pengurus Barang</a>
+        <a class="public-login-link" href="rekonsiliasi.html"><i class="bx bx-buildings" aria-hidden="true"></i> Rekon Aset Tetap</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1>Pengurus Barang</h1>
+        <p>Akses SK dan ajukan usulan Pengurus Barang Tahun Anggaran 2027.</p>
+      </div>
+    </section>
+    <div class="content container pengurus-layout">
+      <article class="public-info-card" aria-labelledby="sk-title">
+        <span class="icon"><i class="bx bx-file" aria-hidden="true"></i></span>
+        <h2 id="sk-title">SK Pengurus Barang</h2>
+        <p>Surat Keputusan Pengurus Barang Tahun 2026.</p>
+        <a href="https://drive.google.com/file/d/1I8Wmz2JmduRdvYm7lSCS_yh6SltJMgIZ/view" target="_blank" rel="noopener noreferrer">Lihat SK Pengurus Barang 2026 <i class="bx bx-link-external" aria-hidden="true"></i></a>
+      </article>
+      <article class="public-info-card" aria-labelledby="usulan-title">
+        <span class="icon"><i class="bx bx-edit" aria-hidden="true"></i></span>
+        <h2 id="usulan-title">Usulan Pengurus Barang 2027</h2>
+        <p id="usulan-status" role="status">Memeriksa layanan pengiriman usulan.</p>
+        <details class="pengurus-option">
+          <summary>Usulan Pengurus Barang Pengguna</summary>
+          <form method="post" data-proposal="pengguna" aria-describedby="usulan-status" autocomplete="off">
+            <div class="form-grid">
+              <label class="field full">Perangkat daerah
+                <input name="opd" maxlength="150" required>
+              </label>
+              <label class="field full">Nama Pejabat Penatausahaan Pengguna Barang
+                <input name="pejabat" maxlength="150" required>
+              </label>
+              <label class="field">Nama Pengurus Barang Pengguna
+                <input name="nama" maxlength="150" required>
+              </label>
+              <label class="field">NIP
+                <input name="nip" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah" required>
+              </label>
+            </div>
+            <button class="button" type="submit" disabled>Kirim usulan Pengguna</button>
+            <p class="proposal-result" role="status"></p>
+          </form>
+        </details>
+        <details class="pengurus-option">
+          <summary>Usulan Pengurus Barang Pembantu</summary>
+          <form method="post" data-proposal="pembantu" aria-describedby="usulan-status" autocomplete="off">
+            <div class="form-grid">
+              <label class="field">Format usulan
+                <select name="format">
+                  <option value="umum">Umum</option>
+                  <option value="dinkes">Dinas Kesehatan</option>
+                </select>
+              </label>
+              <label class="field">Perangkat daerah atau unit
+                <input name="opd" maxlength="150" required>
+              </label>
+            </div>
+            <fieldset class="form-grid proposal-fields" data-format="umum">
+              <legend>Pengurus Barang Pembantu</legend>
+              <label class="field">Nama
+                <input name="nama" maxlength="150" required>
+              </label>
+              <label class="field">NIP (jika ada)
+                <input name="nip" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah">
+              </label>
+            </fieldset>
+            <div data-format="dinkes" hidden>
+              <fieldset class="form-grid proposal-fields" disabled>
+                <legend>Aset Tetap</legend>
+                <label class="field">Nama <input name="namaAset" maxlength="150"></label>
+                <label class="field">NIP (jika ada) <input name="nipAset" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
+              </fieldset>
+              <fieldset class="form-grid proposal-fields" disabled>
+                <legend>Persediaan Medis</legend>
+                <label class="field">Nama <input name="namaMedis" maxlength="150"></label>
+                <label class="field">NIP (jika ada) <input name="nipMedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
+              </fieldset>
+              <fieldset class="form-grid proposal-fields" disabled>
+                <legend>Persediaan Nonmedis</legend>
+                <label class="field">Nama <input name="namaNonmedis" maxlength="150"></label>
+                <label class="field">NIP (jika ada) <input name="nipNonmedis" inputmode="numeric" maxlength="21" pattern="[0-9 ]{18,21}" title="18 digit, boleh memakai spasi pemisah"></label>
+              </fieldset>
+            </div>
+            <button class="button" type="submit" disabled>Kirim usulan Pembantu</button>
+            <p class="proposal-result" role="status"></p>
+          </form>
+        </details>
+        <noscript><p>Aktifkan JavaScript untuk mengirim usulan.</p></noscript>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container"><span><strong>Bidang Aset</strong> &middot; BPKAD Kabupaten Pati</span><span>Pengurus Barang</span></div>
+  </footer>
+</body>
+</html>

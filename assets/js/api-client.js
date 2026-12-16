@@ -209,5 +209,13 @@
     throw unavailable;
   }
 
-  window.PortalApi = Object.freeze({request, url:API_URL});
+  async function submitPengurusBarang(data) {
+    return fetchJson(API_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8', Accept:'application/json'},
+      body:JSON.stringify({...data, action:'submitPengurusBarang'})
+    }, 30000);
+  }
+
+  window.PortalApi = Object.freeze({request, submitPengurusBarang, url:API_URL});
 })();
