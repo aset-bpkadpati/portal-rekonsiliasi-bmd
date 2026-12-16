@@ -6,25 +6,31 @@
 .pengurus-layout .public-info-card { min-height: 0; }
 .pengurus-layout [hidden] { display: none; }
 
-.pengurus-option {
-  margin-top: 14px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+.proposal-choices {
+  display: grid;
+  gap: 14px;
 }
 
-.pengurus-option summary {
-  padding: 12px 14px;
+.proposal-choice, .proposal-back {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: var(--navy);
   font-weight: 700;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.pengurus-option form { padding: 4px 14px 14px; }
-.pengurus-option .field { font-size: .85rem; font-weight: 700; }
-.pengurus-option input, .pengurus-option select { min-width: 0; font-weight: 400; }
-.pengurus-option .button { font: inherit; font-weight: 700; }
-.pengurus-option .button:disabled { background: #64748b; cursor: default; }
-.pengurus-option .proposal-result:not(:empty) { margin-top: 10px; }
+.proposal-choice { justify-content: space-between; }
+.proposal-choice:hover { border-color: var(--blue); color: var(--blue); }
+.proposal-back { min-height: 44px; margin-bottom: 12px; }
+.proposal-back:hover { color: var(--blue); text-decoration: underline; }
+
+.proposal-form { margin-top: 14px; }
+.proposal-form .field { font-size: .85rem; font-weight: 700; }
+.proposal-form input, .proposal-form select { min-width: 0; font-weight: 400; }
+.proposal-form .button { font: inherit; font-weight: 700; }
+.proposal-form .button:disabled { background: #64748b; cursor: default; }
+.proposal-form .proposal-result:not(:empty) { margin-top: 10px; }
 .proposal-result[data-error] { color: #a32121; }
 .proposal-result[data-success] { color: var(--success); }
 
