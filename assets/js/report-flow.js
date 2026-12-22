@@ -7,15 +7,18 @@
   document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(location.search);
     const resource = findResource(params.get('opd'));
-    const period = ['I','II','III'].includes(params.get('triwulan')) ? params.get('triwulan') : 'I';
+    const period = params.get('triwulan') || 'I';
     const message = document.querySelector('[data-report-flow-message]');
-    if (!resource || String(resource.parent || '').toLowerCase() === 'disdikbud') {
+    if (!['I','II','III','IV'].includes(period) || !resource || String(resource.parent || '').toLowerCase() === 'disdikbud') {
       document.querySelectorAll('[data-quarter-link],[data-report-type]').forEach(link => {
         link.removeAttribute('href'); link.setAttribute('aria-disabled','true');
       });
       if (message) { message.textContent = 'Perangkat daerah tidak valid atau tidak diwajibkan mengunggah laporan.'; message.className = 'directory-message error'; }
       return;
     }
+    const annual = document.querySelector('[data-annual-report]');
+    if (annual && period === 'IV') annual.hidden = false;
+    else annual?.remove();
     document.querySelectorAll('[data-report-opd]').forEach(node => { node.textContent = resource.name; });
     document.querySelectorAll('[data-period]').forEach(node => { node.textContent = `Triwulan ${period}`; });
     document.querySelectorAll('[data-quarter-link]').forEach(link => {

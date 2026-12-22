@@ -1,5 +1,7 @@
 (() => {
   const API_URL = 'https://script.google.com/macros/s/AKfycbyQAxHP1sb8an8mYr9gosGT-ui3WhyLIERl61mackTiycgaG-WhsYqiDUQTfU8_rssNpw/exec';
+  // Isi dengan URL /exec deployment Code-TW4.gs setelah setupUploadIV.
+  const UPLOAD_IV_URL = '';
   const DEFAULT_TIMEOUT = 10000;
   const PUBLIC_REPORT_SHEETS = Object.freeze({
     I:'1erQ2J98vhvlEYM6zZuFMYaaYqV29Xkll_R1u5bZMmt0',
@@ -168,6 +170,10 @@
   }
 
   async function request(action, data = {}) {
+    if (action === 'publicReportStatus' && data.period === 'IV') {
+      if (!UPLOAD_IV_URL) return {success:true, configured:false, period:'IV', reports:['asetTetap','persediaan','penyusutanAmortisasi'], rows:[]};
+      return fetchJson(UPLOAD_IV_URL + '?action=publicReportStatus&period=IV', {method:'GET'}, 30000);
+    }
     const payload = {action, ...data};
     const query = new URLSearchParams(Object.entries(payload).reduce((values, [key, value]) => {
       if (value != null) values[key] = String(value);
@@ -188,7 +194,7 @@
         body:JSON.stringify(payload)
       }, 30000)
     );
-    if (action === 'publicReportStatus' && !['I','II'].includes(period)) attempts.push(() => fetchGvizStatus(period));
+    if (action === 'publicReportStatus' && period === 'III') attempts.push(() => fetchGvizStatus(period));
 
     let lastError;
     for (let index = 0; index < attempts.length; index += 1) {
@@ -209,5 +215,5 @@
     throw unavailable;
   }
 
-  window.PortalApi = Object.freeze({request, url:API_URL});
+  window.PortalApi = Object.freeze({request, url:API_URL, uploadIV:UPLOAD_IV_URL});
 })();

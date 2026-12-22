@@ -12,7 +12,7 @@
   }
 
   function reportLabel(type) {
-    return {asetTetap:'Aset Tetap', persediaan:'Persediaan'}[type] || type;
+    return {asetTetap:'Aset Tetap', persediaan:'Persediaan', penyusutanAmortisasi:'Penyusutan dan Amortisasi'}[type] || type;
   }
 
   function uploadState(value) {
@@ -87,7 +87,7 @@
       applyResult(result);
       writeCache(period, result);
       const updated = result.generatedAt ? new Intl.DateTimeFormat('id-ID', {dateStyle:'medium', timeStyle:'short'}).format(new Date(result.generatedAt)) : '';
-      message.textContent = updated ? `Data diperbarui ${updated}` : '';
+      message.textContent = result.configured === false ? 'Pengumpulan triwulan ini belum diaktifkan.' : updated ? `Data diperbarui ${updated}` : '';
     } catch (error) {
       if (sequence !== loadSequence) return;
       if (!cached && allowRetry) {

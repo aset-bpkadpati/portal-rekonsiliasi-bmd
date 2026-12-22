@@ -42,12 +42,14 @@
       : {key:'report-missing', label:'Belum upload', icon:'bx-x-circle'};
   }
 
-  function completionState(quarter) {
+  function completionState(quarter, period) {
     if (!quarter.reportRequired) return {key:'not-required', label:'Tidak wajib', icon:'bx-check-shield'};
     if (!quarter.reportConfigured) return {key:'not-started', label:'Belum tersedia', icon:'bx-time-five'};
-    const completed = ['asetTetap','persediaan'].filter(type => quarter.reports?.[type] === true).length;
-    if (completed === 2) return {key:'complete', label:'Lengkap', icon:'bx-check-circle'};
-    if (completed === 1) return {key:'in-progress', label:'Sebagian', icon:'bx-time-five'};
+    const required = ['asetTetap','persediaan'];
+    if (period === 'IV') required.push('penyusutanAmortisasi');
+    const completed = required.filter(type => quarter.reports?.[type] === true).length;
+    if (completed === required.length) return {key:'complete', label:'Lengkap', icon:'bx-check-circle'};
+    if (completed > 0) return {key:'in-progress', label:'Sebagian', icon:'bx-time-five'};
     return {key:'report-missing', label:'Belum upload', icon:'bx-x-circle'};
   }
 
@@ -85,7 +87,7 @@
     const quarters = {};
     ['I','II','III','IV'].forEach(period => {
       let report = null;
-      try { report = JSON.parse(localStorage.getItem(`portal_report_status_v2_${period}`) || 'null'); } catch (_) {}
+      try { report = JSON.parse(localStorage.getItem(`portal_report_status_v4_${period}`) || 'null'); } catch (_) {}
       const row = report?.rows?.find(item => String(item.name || '').toLowerCase() === String(resource.name).toLowerCase());
       if (report && Array.isArray(report.rows)) found = true;
       if (report?.generatedAt && report.generatedAt > latest) latest = report.generatedAt;
@@ -95,7 +97,8 @@
         reportConfigured:report?.configured === true,
         reports:{
           asetTetap:row?.uploads?.asetTetap === true,
-          persediaan:row?.uploads?.persediaan === true
+          persediaan:row?.uploads?.persediaan === true,
+          penyusutanAmortisasi:row?.uploads?.penyusutanAmortisasi === true
         }
       };
     });
@@ -113,7 +116,15 @@
   }
 
   async function requestDetail(name) {
-    return window.PortalApi.request('publicOpdDetail', {name});
+    const [detail, annual] = await Promise.all([
+      window.PortalApi.request('publicOpdDetail', {name}),
+      window.PortalApi.request('publicReportStatus', {period:'IV'}).catch(() => null)
+    ]);
+    const row = annual?.rows?.find(item => item.name.toLowerCase() === name.toLowerCase());
+    if (row) detail.quarters.IV = {
+      reconciliation:row.reconciliation, reportConfigured:true, reportRequired:true, reports:row.uploads
+    };
+    return detail;
   }
 
   function render(result) {
@@ -128,7 +139,7 @@
     applyPageMode(result.parent);
     document.querySelector('[data-opd-quarter-table]').innerHTML = ['I','II','III','IV'].map(period => {
       const quarter = result.quarters?.[period] || {reconciliation:'belum', reportRequired:true, reportConfigured:false, reports:{}};
-      return `<tr><td data-label="Periode"><strong>Triwulan ${period}</strong></td><td data-label="Status Rekon Aset Tetap">${badge(reconciliationState(quarter.reconciliation))}</td><td data-label="Laporan Aset Tetap">${badge(reportState(quarter.reports?.asetTetap, quarter))}</td><td data-label="Laporan Persediaan">${badge(reportState(quarter.reports?.persediaan, quarter))}</td><td data-label="Status Pengumpulan">${badge(completionState(quarter))}</td></tr>`;
+      return `<tr><td data-label="Periode"><strong>Triwulan ${period}</strong></td><td data-label="Status Rekon Aset Tetap">${badge(reconciliationState(quarter.reconciliation))}</td><td data-label="Laporan Aset Tetap">${badge(reportState(quarter.reports?.asetTetap, quarter))}</td><td data-label="Laporan Persediaan">${badge(reportState(quarter.reports?.persediaan, quarter))}</td><td data-label="Penyusutan dan Amortisasi">${period === 'IV' ? badge(reportState(quarter.reports?.penyusutanAmortisasi, quarter)) : '&mdash;'}</td><td data-label="Status Pengumpulan">${badge(completionState(quarter, period))}</td></tr>`;
     }).join('');
   }
 
@@ -138,7 +149,7 @@
     document.querySelector('[data-opd-message]').className = 'directory-message error';
     document.querySelector('[data-sheet-link]').hidden = true;
     document.querySelector('[data-report-upload-link]').hidden = true;
-    document.querySelector('[data-opd-quarter-table]').innerHTML = '<tr><td colspan="5" class="directory-empty">Kembali ke Rekon Aset Tetap dan pilih perangkat daerah kembali.</td></tr>';
+    document.querySelector('[data-opd-quarter-table]').innerHTML = '<tr><td colspan="6" class="directory-empty">Kembali ke Rekon Aset Tetap dan pilih perangkat daerah kembali.</td></tr>';
   }
 
   document.addEventListener('DOMContentLoaded', async () => {
