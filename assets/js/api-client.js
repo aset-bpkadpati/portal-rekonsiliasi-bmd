@@ -1,7 +1,6 @@
 (() => {
   const API_URL = 'https://script.google.com/macros/s/AKfycbyQAxHP1sb8an8mYr9gosGT-ui3WhyLIERl61mackTiycgaG-WhsYqiDUQTfU8_rssNpw/exec';
-  // Isi dengan URL /exec deployment Code-TW4.gs setelah setupUploadIV.
-  const UPLOAD_IV_URL = '';
+  const UPLOAD_IV_URL = 'https://script.google.com/macros/s/AKfycbwkYtSscww6TFusbKDpskxzYprS7nKoeijzVAnKeeAa-2hblv824Wd805TvKGa2p4gwbQ/exec';
   const DEFAULT_TIMEOUT = 10000;
   const PUBLIC_REPORT_SHEETS = Object.freeze({
     I:'1erQ2J98vhvlEYM6zZuFMYaaYqV29Xkll_R1u5bZMmt0',
