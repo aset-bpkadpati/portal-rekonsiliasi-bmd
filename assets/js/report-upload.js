@@ -1,9 +1,9 @@
 (() => {
   const ENDPOINTS = {
-    IV:window.PortalApi?.uploadIV,
     I:'https://script.google.com/macros/s/AKfycbwU7bIGotLOEwjw_kJjZo321tNHR2Y0BIBeg7mWumTCYLEKLG_1xHjnCVL1NpXlsC0m/exec',
     II:'https://script.google.com/macros/s/AKfycbzQLO--GbMXBfIjylriAJxeIHvvjrzaBVdMgn8En3LYizHuCMxG2Fea1gwRNDKu8I-Z/exec',
-    III:'https://script.google.com/macros/s/AKfycbwC5d01ngfL4kAKINyFBBaMYdbclwcHoA3yhC0DOVgVAvfPK8XwsOSkeqQTprc_B4yDsQ/exec'
+    III:'https://script.google.com/macros/s/AKfycbwC5d01ngfL4kAKINyFBBaMYdbclwcHoA3yhC0DOVgVAvfPK8XwsOSkeqQTprc_B4yDsQ/exec',
+    IV:'https://script.google.com/macros/s/AKfycbwkYtSscww6TFusbKDpskxzYprS7nKoeijzVAnKeeAa-2hblv824Wd805TvKGa2p4gwbQ/exec'
   };
   const LABELS = {'aset-tetap':'Aset Tetap', persediaan:'Persediaan', 'penyusutan-amortisasi':'Penyusutan dan Amortisasi'};
 
@@ -75,24 +75,9 @@
     select.add(new Option(resource.name, resource.name, true, true));
     document.querySelector('[data-requirements]').innerHTML = fileFields(type, period).map((file, index) => `<div class="field full"><label for="file${index}">${file.name}${file.optional ? ` (${file.optional})` : ' *'}</label><input id="file${index}" name="${file.key}" type="file" accept="application/pdf,.pdf" ${file.optional ? '' : 'required'}><span class="hint">Unggah dalam format PDF, maksimal 8 MB.</span></div>`).join('');
 
-    let ready = period !== 'IV';
-    if (!ready) {
-      const submit = form.querySelector('button[type="submit"]');
-      submit.disabled = true;
-      message.style.display = 'block';
-      message.textContent = 'Memeriksa layanan Triwulan IV...';
-      Promise.resolve().then(() => window.PortalApi.request('publicReportStatus', {period}))
-        .then(result => {
-          ready = result.configured === true && result.reports.includes('penyusutanAmortisasi');
-          submit.disabled = !ready;
-          if (ready) message.style.display = 'none';
-          else message.textContent = 'Pengumpulan Triwulan IV belum diaktifkan.';
-        })
-        .catch(() => { message.textContent = 'Layanan belum terhubung. Muat ulang untuk mencoba lagi.'; });
-    }
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (!ready || form.querySelector('button[type="submit"]').disabled) return;
+      if (form.querySelector('button[type="submit"]').disabled) return;
       if (!form.checkValidity()) { form.reportValidity(); return; }
       const button = form.querySelector('button[type="submit"]');
       const formData = new FormData(form);

@@ -25,7 +25,7 @@
       link.href = `laporan-bmd.html?triwulan=${encodeURIComponent(link.dataset.quarterLink)}&opd=${encodeURIComponent(resource.name)}`;
     });
     document.querySelectorAll('[data-report-type]').forEach(link => {
-      link.href = `form-laporan-bmd.html?jenis=${encodeURIComponent(link.dataset.reportType)}&triwulan=${encodeURIComponent(period)}&opd=${encodeURIComponent(resource.name)}`;
+      link.href = `form-laporan-bmd.html?${period === 'IV' ? 'v=20261222-6&' : ''}jenis=${encodeURIComponent(link.dataset.reportType)}&triwulan=${encodeURIComponent(period)}&opd=${encodeURIComponent(resource.name)}`;
     });
     const reportBack = document.querySelector('[data-report-back]');
     if (reportBack) reportBack.href = `opd.html?nama=${encodeURIComponent(resource.name)}`;
